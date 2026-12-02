@@ -4,6 +4,8 @@ This project revisits [Arun Rajan's original Stony Brook routing experiment](htt
 
 This Java 17 rewrite keeps the original six nodes, link costs, and core experiment: neighbors exchange known graph edges and each node computes shortest paths with Bellman–Ford. A single command now runs the entire demo and exits after convergence. It uses TCP on loopback with automatically assigned ports.
 
+For a walkthrough of the topology, convergence rounds, and next hops, read [How Routers Learn Paths from Their Neighbors](https://www.learnwitharunrajan.com/blog/how-routers-learn-paths-from-their-neighbors).
+
 ## Requirements
 
 - JDK 17 or newer with `java` on your PATH
