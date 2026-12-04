@@ -1,8 +1,8 @@
 # Portable RIP-inspired routing demo
 
-This project revisits [Arun Rajan's original Stony Brook routing experiment](https://github.com/arunrajansharma/Routing-Information-Protocol-Using-Bellman-Ford-Algortihm). The original repository preserves the Java implementation, Mininet/MiniNExT and Quagga setup, topology files, and sample outputs.
+H1 starts with one neighbor and a link cost of 2. Four rounds later, the demo knows that H1 can reach H2 at a total cost of 10 through R1. Run it to see where that number comes from.
 
-This Java 17 rewrite keeps the original six nodes, link costs, and core experiment: neighbors exchange known graph edges and each node computes shortest paths with Bellman–Ford. A single command now runs the entire demo and exits after convergence. It uses TCP on loopback with automatically assigned ports.
+I built the [original six-node routing lab](https://github.com/arunrajansharma/Routing-Information-Protocol-Using-Bellman-Ford-Algortihm) at Stony Brook with Mininet, MiniNExT, and Quagga. This rewrite keeps the nodes and link costs. One Java command starts the peers in the same JVM and exchanges their messages over TCP loopback, so the original terminal startup sequence is unnecessary.
 
 For a walkthrough of the topology, convergence rounds, and next hops, read [How Routers Learn Paths from Their Neighbors](https://www.learnwitharunrajan.com/blog/how-routers-learn-paths-from-their-neighbors).
 
@@ -31,6 +31,12 @@ H2 -> H1: cost 10, next hop R4
 ```
 
 The shortest path from H1 to H2 goes through R1, R3, and R4. The costs are 2 + 1 + 5 + 2.
+
+## Follow the code from the output
+
+Start at [RoutingDemo.java](RoutingDemo.java). The first part of `main` gives each node the IDs of the links attached to it. In each round, `exchange` sends what the source node knew at the start of that round. When a full round changes nothing, `shortestPaths` runs Bellman–Ford on the links each node learned. The route table prints the first hop alongside the full cost.
+
+Try comparing the path through R3 with the one through R2. H1 uses R1 as its first hop in both cases. The rest of the path determines whether its total cost is 10 or 18.
 
 ## Assumptions and scope
 
